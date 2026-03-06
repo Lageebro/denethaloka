@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deneth Aloka
+
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#0B1021', // Deep Navy
+                            800: '#141D3B', // Midnight Blue
+                        },
+                        charcoal: '#1A1D24',
+                        electric: '#00E5FF', // Electric Blue Accent
+                        slateGray: '#708090'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                        'glow': '0 0 15px rgba(0, 229, 255, 0.5)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0B1021 0%, #1A1D24 50%, #141D3B 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 15s ease infinite;
+            color: white;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Social Media Icon Enhancements */
+        .social-icon {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            color: white !important;
+            border-color: transparent !important;
+        }
+
+        .social-icon.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            box-shadow: 0 10px 20px rgba(220, 39, 67, 0.4);
+        }
+
+        .social-icon.facebook:hover {
+            background: #1877F2;
+            box-shadow: 0 10px 20px rgba(24, 119, 242, 0.4);
+        }
+
+        .social-icon.threads:hover {
+            background: #ffffff;
+            color: #000000 !important;
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .social-icon.tiktok:hover {
+            background: #000000;
+            box-shadow: -2px -2px 10px rgba(0, 242, 254, 0.5), 2px 2px 10px rgba(254, 9, 121, 0.5);
+        }
+
+        .social-icon svg {
+            transition: transform 0.4s ease;
+        }
+
+        .social-icon:hover svg {
+            transform: scale(1.15);
+        }
+
+        /* 3D Background Canvas container */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 229, 255, 0.1);
+        }
+
+        .glass-nav {
+            background: rgba(11, 16, 33, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #00E5FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Electric Button */
+        .btn-electric {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid #00E5FF;
+            color: #00E5FF;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-electric::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #00E5FF;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-electric:hover::before {
+            left: 0;
+        }
+
+        .btn-electric:hover {
+            color: #0B1021;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.6);
+        }
+
+        /* Tilt properties */
+        .tilt {
+            transform-style: preserve-3d;
+        }
+
+        .tilt-inner {
+            transform: translateZ(50px);
+            /* 3D pop effect */
+        }
+
+        /* Math Accent Styles */
+        .math-accent {
+            font-family: "Times New Roman", Times, serif;
+            font-style: italic;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0B1021;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3a506b;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00E5FF;
+        }
+
+        /* Hide generic outline */
+        input:focus,
+        textarea:focus {
+            outline: none;
+        }
+
+        .hero-img-container {
+            perspective: 1000px;
+        }
+
+        .hero-img {
+            filter: drop-shadow(0px 0px 20px rgba(0, 229, 255, 0.2));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased text-gray-200">
+
+    <!-- 3D Math Particles Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 font-bold text-2xl tracking-wider text-gradient">
+                    <span class="math-accent text-3xl">D</span>eneth<span class="text-electric">.</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home"
+                            class="hover:text-electric px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#about"
+                            class="hover:text-electric px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                        <a href="#skills"
+                            class="hover:text-electric px-3 py-2 rounded-md text-sm font-medium transition-colors">Skills</a>
+                        <a href="#contact"
+                            class="hover:text-electric px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel mx-4 mb-4">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block hover:text-electric px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="block hover:text-electric px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#skills"
+                    class="block hover:text-electric px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#contact"
+                    class="block hover:text-electric px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page 1: Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+
+                    <!-- Text Content -->
+                    <div class="lg:w-1/2 xs:text-center lg:text-left z-10 gs-reveal">
+                        <div
+                            class="inline-block px-4 py-1.5 rounded-full border border-electric/30 bg-electric/10 text-electric text-sm font-semibold mb-6 backdrop-blur-sm">
+                            Mathematics Stream & Fitness Advocate
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                            Deneth Aloka <br />
+                            <span class="text-gradient font-light">Wijesiri</span>
+                        </h1>
+                        <p class="text-xl text-gray-400 mb-8 max-w-lg leading-relaxed font-light">
+                            I am <strong class="text-white">L.A.D Deneth Aloka Wijesiri</strong>, a motivated and
+                            disciplined school leaver with a positive attitude toward learning and teamwork. Focused on
+                            being physically fit, reliable, and eager to contribute.
+                        </p>
+                        <div class="flex flex-wrap gap-4 xs:justify-center lg:justify-start mb-10">
+                            <a href="#about" class="btn-electric px-8 py-3 rounded-xl font-medium tracking-wide">
+                                View My Journey
+                            </a>
+                            <a href="https://wa.me/94760391764?text=Hi%20Deneth" target="_blank"
+                                class="px-8 py-3 rounded-xl font-medium tracking-wide text-white border border-gray-600 hover:border-white hover:bg-white/5 transition-all flex items-center gap-2">
+                                <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.125-.361-.162-1.127-.415-2.147-1.436-1.021-1.021-1.275-1.785-1.437-2.146-.145-.325-.133-.509.02-.663.115-.115.251-.295.376-.443.125-.148.167-.254.25-.423.084-.17.042-.317-.021-.442-.063-.127-.552-1.332-.756-1.824-.199-.481-.402-.416-.554-.424-.143-.008-.308-.009-.475-.009-.168 0-.443.063-.674.316-.231.252-.881.861-.881 2.099s.903 2.433 1.029 2.601c.125.168 1.774 2.709 4.298 3.797.601.259 1.07.414 1.436.53.604.192 1.154.164 1.587.1.479-.071 1.468-.6 1.674-1.18.205-.58.205-1.077.144-1.18-.061-.102-.228-.163-.48-.289z" />
+                                    <path
+                                        d="M11.994 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18.36A8.36 8.36 0 1 1 11.994 3.64 8.36 8.36 0 0 1 11.994 20.36z" />
+                                </svg>
+                                Let's Talk (WhatsApp)
+                            </a>
+                        </div>
+
+                        <!-- Hero Social Links -->
+                        <div class="flex xs:justify-center lg:justify-start gap-4 mt-2">
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/denethaloka69?igsh=MWMyZnc4MWpudTRibA==" target="_blank"
+                                class="social-icon instagram w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+                            <!-- Facebook -->
+                            <a href="https://www.facebook.com/deneth.aloka.10" target="_blank"
+                                class="social-icon facebook w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </a>
+                            <!-- Threads -->
+                            <a href="https://www.threads.com/@denethaloka69?igshid=NTc4MTIwNjQ2YQ==" target="_blank"
+                                class="social-icon threads w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M14.654 11.082c-.1-1.862-1.55-3.414-3.486-3.49-1.921-.074-3.568 1.342-3.666 3.18-.095 1.79 1.258 3.328 3.097 3.513 1.314.131 2.646-.356 3.484-1.282.68.808 1.59 1.353 2.607 1.554-1.135 1.57-2.906 2.47-4.832 2.457-3.007-.02-5.59-2.37-5.748-5.325-.16-2.973 2.1-5.556 5.09-5.744 3.08-.194 5.767 2.176 5.992 5.161h-2.538zm-3.328-.592c.708 0 1.306.49 1.455 1.124h-2.885c.08-.602.665-1.124 1.43-1.124zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm0 21.678c-5.346 0-9.678-4.332-9.678-9.678S6.654 2.322 12 2.322 21.678 6.654 21.678 12c0 5.346-4.332 9.678-9.678 9.678z" />
+                                </svg>
+                            </a>
+                            <!-- TikTok -->
+                            <a href="https://www.tiktok.com/@denethaloka?_r=1&_t=ZS-94RGcGsLXYS" target="_blank"
+                                class="social-icon tiktok w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12.525.02c1.31-.02 2.61-.01 3.91.01.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.06-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.96-.53 3.9-1.58 5.56-1.5 2.37-4.13 3.86-6.9 3.96-2.73.1-5.4-1.07-7.2-2.98-1.57-1.67-2.38-3.95-2.25-6.27.15-2.64 1.59-5.11 3.81-6.53 1.09-.69 2.32-1.07 3.58-1.17v4.06c-.85.03-1.67.36-2.34.89-.98.77-1.46 2.05-1.33 3.28.14 1.2.82 2.29 1.83 2.9.96.58 2.11.75 3.19.53 1.12-.23 2.13-.9 2.71-1.84.59-.97.8-2.1.8-3.21V.02z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 3D Hero Image element -->
+                    <div class="lg:w-1/2 flex justify-center items-center z-10 hero-img-container gs-reveal">
+                        <div class="glass-panel p-4 md:p-6 w-64 h-64 md:w-96 md:h-96 rounded-full flex items-center justify-center mt-10 lg:mt-0 relative tilt"
+                            data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare="true"
+                            data-tilt-max-glare="0.2">
+                            <!-- In absence of My Photo.jpg, using a styled initial placeholder or relative link -->
+                            <div
+                                class="absolute inset-0 rounded-full border border-electric/40 animate-[spin_10s_linear_infinite]">
+                            </div>
+                            <div
+                                class="absolute inset-2 rounded-full border border-dashed border-electric/20 animate-[spin_15s_linear_infinite_reverse]">
+                            </div>
+
+                            <img src="My Photo.jpg" alt="Deneth Aloka"
+                                class="hero-img tilt-inner w-full h-full object-cover rounded-full backdrop-blur-sm bg-navy-800/50"
+                                onerror="this.src='https://ui-avatars.com/api/?name=Deneth+Aloka&size=512&background=1c2541&color=00E5FF&bold=true';" />
+
+                            <!-- Floating Math symbols purely CSS based for the hero -->
+                            <div
+                                class="absolute top-10 -left-6 text-2xl text-electric/60 math-accent tilt-inner gs-float">
+                                ∑</div>
+                            <div
+                                class="absolute bottom-10 -right-6 text-3xl text-electric/60 math-accent tilt-inner gs-float gs-delay-1">
+                                ∫</div>
+                            <div
+                                class="absolute -top-4 right-10 text-xl text-electric/60 math-accent tilt-inner gs-float gs-delay-2">
+                                π</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Scroll Indicator -->
+            <div
+                class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce flex flex-col items-center text-gray-500 opacity-70">
+                <span class="text-xs tracking-widest uppercase mb-2">Scroll</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Page 2: Academic Excellence -->
+        <section id="about" class="py-24 relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 gs-reveal">
+                    <h2 class="text-sm font-bold tracking-widest text-electric uppercase mb-2">My Foundation</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold">Academic Excellence</h3>
+                    <div class="w-20 h-1 bg-electric mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- A/L Card -->
+                    <div class="glass-panel p-8 tilt gs-reveal" data-tilt data-tilt-max="5"
+                        data-tilt-perspective="1000">
+                        <div class="tilt-inner">
+                            <div
+                                class="w-14 h-14 rounded-xl bg-electric/10 flex items-center justify-center text-electric mb-6 border border-electric/30">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4 class="text-2xl font-bold mb-2">G.C.E. Advanced Level</h4>
+                            <p class="text-electric font-medium mb-4 tracking-wide">Mathematics Stream</p>
+                            <p class="text-gray-400 font-light mb-6">Currently focused on the Mathematics stream,
+                                building strong logical and analytical problem-solving skills at <strong
+                                    class="text-white">Nalanda Central College, Minuwangoda</strong>.</p>
+
+                            <div class="flex flex-wrap gap-3">
+                                <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm">Combined
+                                    Mathematics</span>
+                                <span
+                                    class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm">Physics</span>
+                                <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm">Chemistry /
+                                    IT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- O/L Card -->
+                    <div class="glass-panel p-8 tilt gs-reveal" data-tilt data-tilt-max="5"
+                        data-tilt-perspective="1000">
+                        <div class="tilt-inner">
+                            <div class="flex justify-between items-start mb-6">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-electric/10 flex items-center justify-center text-electric border border-electric/30">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs font-medium text-gray-300">2023
+                                    - 2025</span>
+                            </div>
+                            <h4 class="text-2xl font-bold mb-2">G.C.E. Ordinary Level</h4>
+                            <p class="text-gray-400 font-light mb-6">Achieved top grades demonstrating a balanced
+                                aptitude across analytical, artistic, and technical subjects.</p>
+
+                            <!-- Grades Grid -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <div class="text-sm font-medium mb-2 text-gray-300">A Grades</div>
+                                    <ul class="space-y-2 text-sm text-electric">
+                                        <li class="flex items-center"><span
+                                                class="w-2 h-2 rounded-full bg-electric mr-2"></span>Science</li>
+                                        <li class="flex items-center"><span
+                                                class="w-2 h-2 rounded-full bg-electric mr-2"></span>ICT</li>
+                                        <li class="flex items-center"><span
+                                                class="w-2 h-2 rounded-full bg-electric mr-2"></span>Mathematics</li>
+                                        <li class="flex items-center"><span
+                                                class="w-2 h-2 rounded-full bg-electric mr-2"></span>Art</li>
+                                        <li class="flex items-center"><span
+                                                class="w-2 h-2 rounded-full bg-electric mr-2"></span>Buddhism</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-medium mb-2 text-gray-300">B Grades</div>
+                                    <ul class="space-y-2 text-sm text-gray-400">
+                                        <li class="flex items-center"><span
+                                                class="w-2 h-2 rounded-full bg-gray-500 mr-2"></span>Commerce</li>
+                                        <li class="flex items-center"><span
+                                                class="w-2 h-2 rounded-full bg-gray-500 mr-2"></span>English</li>
+                                        <li class="flex items-center"><span
+                                                class="w-2 h-2 rounded-full bg-gray-500 mr-2"></span>History</li>
+                                        <li class="flex items-center"><span
+                                                class="w-2 h-2 rounded-full bg-gray-500 mr-2"></span>Sinhala</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 3: Skills & Expertise -->
+        <section id="skills" class="py-24 relative z-10 bg-navy-900/40 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 gs-reveal">
+                    <h2 class="text-sm font-bold tracking-widest text-electric uppercase mb-2">What I Can Do</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold">Skills & Expertise</h3>
+                    <div class="w-20 h-1 bg-electric mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Academic Skills -->
+                    <div class="glass-panel p-8 gs-reveal hover:-translate-y-2">
+                        <div class="text-electric mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Academic Skills</h4>
+                        <ul class="space-y-3 text-gray-400 font-light">
+                            <li class="flex items-start">
+                                <span class="text-electric mr-2 math-accent text-lg leading-none">∫</span>
+                                <span>Pure Mathematics</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-electric mr-2 math-accent text-lg leading-none">∑</span>
+                                <span>Applied Mathematics</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-electric mr-2 math-accent text-lg leading-none">μ</span>
+                                <span>Statistics</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Technical Proficiency -->
+                    <div class="glass-panel p-8 gs-reveal hover:-translate-y-2" style="transition-delay: 100ms;">
+                        <div class="text-electric mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Technical Proficiency</h4>
+                        <ul class="space-y-3 text-gray-400 font-light">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-electric mr-2 shrink-0" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>ICT Concepts</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-electric mr-2 shrink-0" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Computer Applications</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-electric mr-2 shrink-0" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>MS Office (Word, Excel, PPT)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Soft Skills -->
+                    <div class="glass-panel p-8 gs-reveal hover:-translate-y-2" style="transition-delay: 200ms;">
+                        <div class="text-electric mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Soft Skills</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-300">Problem-solving</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-300">Logical
+                                Reasoning</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-300">Data
+                                Analysis</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-300">Leadership</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-300">Time
+                                Management</span>
+                        </div>
+                    </div>
+
+                    <!-- Fitness & Discipline -->
+                    <div class="glass-panel p-8 gs-reveal hover:-translate-y-2" style="transition-delay: 300ms;">
+                        <div class="text-electric mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                                </path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Fitness & Discipline</h4>
+                        <p class="text-gray-400 font-light text-sm mb-4 leading-relaxed">
+                            Passionate about maintaining a well-built physique and healthy lifestyle. The gym taught me
+                            resilience and consistent hard work.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-300">Bodybuilding</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-300">Consistency</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-gray-300">Mental
+                                Fortitude</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 3.5: Fitness Gallery -->
+        <section id="gallery" class="py-24 relative z-10 border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 gs-reveal">
+                    <h2 class="text-sm font-bold tracking-widest text-electric uppercase mb-2">My Lifestyle</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold">Fitness Journey & Gallery</h3>
+                    <div class="w-20 h-1 bg-electric mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 gs-reveal">
+                    <!-- Gallery Item 1 -->
+                    <div class="glass-panel bg-navy-800/20 overflow-hidden group aspect-square relative rounded-2xl">
+                        <img src="gym1.jpg" alt="Fitness Journey"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            onerror="this.src='https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1000&auto=format&fit=crop';" />
+                        <div
+                            class="absolute inset-0 bg-navy-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span
+                                class="text-white font-medium border border-electric/50 px-4 py-2 rounded-lg bg-black/30 backdrop-blur-sm">Workout</span>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 2 -->
+                    <div class="glass-panel bg-navy-800/20 overflow-hidden group aspect-square relative rounded-2xl">
+                        <img src="gym2.jpg" alt="Fitness Journey"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            onerror="this.src='https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1000&auto=format&fit=crop';" />
+                        <div
+                            class="absolute inset-0 bg-navy-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span
+                                class="text-white font-medium border border-electric/50 px-4 py-2 rounded-lg bg-black/30 backdrop-blur-sm">Discipline</span>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 3 -->
+                    <div class="glass-panel bg-navy-800/20 overflow-hidden group aspect-square relative rounded-2xl">
+                        <img src="gym3.jpg" alt="Fitness Journey"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop';" />
+                        <div
+                            class="absolute inset-0 bg-navy-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span
+                                class="text-white font-medium border border-electric/50 px-4 py-2 rounded-lg bg-black/30 backdrop-blur-sm">Gains</span>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 4 -->
+                    <div class="glass-panel bg-navy-800/20 overflow-hidden group aspect-square relative rounded-2xl">
+                        <img src="gym4.jpg" alt="Fitness Journey"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            onerror="this.src='https://images.unsplash.com/photo-1526506114642-54bc23e77fe5?q=80&w=1000&auto=format&fit=crop';" />
+                        <div
+                            class="absolute inset-0 bg-navy-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span
+                                class="text-white font-medium border border-electric/50 px-4 py-2 rounded-lg bg-black/30 backdrop-blur-sm">Lifestyle</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 4: Contact & Interaction -->
+        <section id="contact" class="py-24 relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-center">
+
+                    <!-- Contact Info -->
+                    <div class="lg:w-1/2 gs-reveal glass-panel p-10">
+                        <h2 class="text-sm font-bold tracking-widest text-electric uppercase mb-2">Get In Touch</h2>
+                        <h3 class="text-4xl font-bold mb-6">Let's Connect.</h3>
+                        <p class="text-gray-400 font-light mb-10">Whether you're looking for a dedicated team member,
+                            discussing mathematics, or collaborating on a fitness journey, feel free to reach out.</p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div
+                                    class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-electric mr-4 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm text-gray-500 font-medium tracking-wide">Phone</h5>
+                                    <p class="text-lg">+94 76 039 1764</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center">
+                                <div
+                                    class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-electric mr-4 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm text-gray-500 font-medium tracking-wide">Email</h5>
+                                    <p class="text-lg">denethaloka69@gmail.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center">
+                                <div
+                                    class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-electric mr-4 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.242-4.243a8 8 0 1111.314 0z">
+                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm text-gray-500 font-medium tracking-wide">Location</h5>
+                                    <p class="text-lg">Ja-ela, Sri Lanka</p>
+                                </div>
+                            </div>
+
+                            <!-- Social Links -->
+                            <div class="mt-10 pt-8 border-t border-white/10">
+                                <h5
+                                    class="text-sm text-gray-400 font-medium tracking-wide mb-5 uppercase text-center lg:text-left">
+                                    Follow Me On</h5>
+                                <div class="flex justify-center lg:justify-start gap-3">
+                                    <!-- Instagram -->
+                                    <a href="https://www.instagram.com/denethaloka69?igsh=MWMyZnc4MWpudTRibA=="
+                                        target="_blank"
+                                        class="social-icon instagram w-12 h-12 rounded-full glass-panel flex items-center justify-center text-gray-300">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                        </svg>
+                                    </a>
+                                    <!-- Facebook -->
+                                    <a href="https://www.facebook.com/share/1FuAjhzUQm/?mibextid=wwXIfr" target="_blank"
+                                        class="social-icon facebook w-12 h-12 rounded-full glass-panel flex items-center justify-center text-gray-300">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                        </svg>
+                                    </a>
+                                    <!-- Threads -->
+                                    <a href="https://www.threads.com/@denethaloka69?igshid=NTc4MTIwNjQ2YQ=="
+                                        target="_blank"
+                                        class="social-icon threads w-12 h-12 rounded-full glass-panel flex items-center justify-center text-gray-300">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M14.654 11.082c-.1-1.862-1.55-3.414-3.486-3.49-1.921-.074-3.568 1.342-3.666 3.18-.095 1.79 1.258 3.328 3.097 3.513 1.314.131 2.646-.356 3.484-1.282.68.808 1.59 1.353 2.607 1.554-1.135 1.57-2.906 2.47-4.832 2.457-3.007-.02-5.59-2.37-5.748-5.325-.16-2.973 2.1-5.556 5.09-5.744 3.08-.194 5.767 2.176 5.992 5.161h-2.538zm-3.328-.592c.708 0 1.306.49 1.455 1.124h-2.885c.08-.602.665-1.124 1.43-1.124zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm0 21.678c-5.346 0-9.678-4.332-9.678-9.678S6.654 2.322 12 2.322 21.678 6.654 21.678 12c0 5.346-4.332 9.678-9.678 9.678z" />
+                                        </svg>
+                                    </a>
+                                    <!-- TikTok -->
+                                    <a href="https://www.tiktok.com/@denethaloka?_r=1&_t=ZS-94RGcGsLXYS" target="_blank"
+                                        class="social-icon tiktok w-12 h-12 rounded-full glass-panel flex items-center justify-center text-gray-300">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M12.525.02c1.31-.02 2.61-.01 3.91.01.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.06-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.96-.53 3.9-1.58 5.56-1.5 2.37-4.13 3.86-6.9 3.96-2.73.1-5.4-1.07-7.2-2.98-1.57-1.67-2.38-3.95-2.25-6.27.15-2.64 1.59-5.11 3.81-6.53 1.09-.69 2.32-1.07 3.58-1.17v4.06c-.85.03-1.67.36-2.34.89-.98.77-1.46 2.05-1.33 3.28.14 1.2.82 2.29 1.83 2.9.96.58 2.11.75 3.19.53 1.12-.23 2.13-.9 2.71-1.84.59-.97.8-2.1.8-3.21V.02z" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-nav py-8 mt-12 border-t border-white/5 text-center relative z-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-gray-500 text-sm mb-6">
+                &copy; <span id="year"></span> L.A.D Deneth Aloka Wijesiri. All rights reserved.
+            </p>
+
+            <div class="flex flex-col items-center justify-center pt-6 border-t border-white/5">
+                <div class="text-gray-400 flex items-center gap-2 mb-3">
+                    <span class="text-sm font-light">Developed & Designed</span>
+                    <span class="text-electric text-xl font-bold tracking-widest ml-1">By Lagee Garan</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 md:gap-6 text-sm text-gray-500 font-light">
+                    <a href="mailto:lageegaran12@email.com"
+                        class="hover:text-electric transition-colors flex items-center gap-1.5 group">
+                        <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                        lageegaran12@email.com
+                    </a>
+
+                    <span class="hidden md:inline w-1.5 h-1.5 rounded-full bg-electric/30"></span>
+
+                    <a href="https://www.lageegaran.online" target="_blank"
+                        class="hover:text-electric transition-colors flex items-center gap-1.5 group">
+                        <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
+                            </path>
+                        </svg>
+                        www.lageegaran.online
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts (CDN) -->
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Vanilla Tilt for 3D Cards -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <!-- Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Dexie.js for Local Database -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/3.2.4/dexie.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="app.js"></script>
+    <script src="three-bg.js"></script>
+
+</body>
+
+</html>
