@@ -1,0 +1,29 @@
+# Deneth Aloka Portfolio - Visual Showcase
+
+This walkthrough captures the design and layout of the newly developed personal portfolio website for **Deneth Aloka Wijesiri**.
+
+## 🚀 Website Overview
+The website features a modern **Glassmorphism** design with a dark theme, electric blue accents, and a dynamic 3D background featuring mathematical symbols.
+
+````carousel
+![Hero Section - Home Page](file:///C:/Users/Lagee/.gemini/antigravity/brain/7f70baf8-d6e9-4258-9f46-7c5de46e658c/full_website_view_1772726607257.png)
+<!-- slide -->
+![About & Academic Excellence](file:///C:/Users/Lagee/.gemini/antigravity/brain/7f70baf8-d6e9-4258-9f46-7c5de46e658c/about_section_1772726576796.png)
+<!-- slide -->
+![Skills & Technical Proficiency](file:///C:/Users/Lagee/.gemini/antigravity/brain/7f70baf8-d6e9-4258-9f46-7c5de46e658c/skills_section_1772726581228.png)
+<!-- slide -->
+![Fitness Journey Gallery](file:///C:/Users/Lagee/.gemini/antigravity/brain/7f70baf8-d6e9-4258-9f46-7c5de46e658c/gallery_section_1_1772726591031.png)
+<!-- slide -->
+![Contact & Social Links](file:///C:/Users/Lagee/.gemini/antigravity/brain/7f70baf8-d6e9-4258-9f46-7c5de46e658c/contact_footer_section_1772726595584.png)
+````
+
+### 🛠 Key Features Implemented:
+- **3D Interactive Background**: Floating mathematical particles (∑, ∫, π) using Three.js.
+- **Glassmorphism UI**: High-end translucent panels with backdrop blur and subtle borders.
+- **WhatsApp Integration**: "Let's Talk" button that opens a pre-composed message in WhatsApp.
+- **Fitness Showcase**: Dedicated section and gallery for bodybuilding achievements.
+- **Social Connect**: Integrated links for Instagram, Facebook, Threads, and TikTok in both Hero and Contact sections.
+- **Responsive Animations**: Smooth scroll reveals and 3D hover effects using GSAP and Tilt.js.
+
+### 👤 Attribution
+Developed & Designed by **Lagee Garan**.

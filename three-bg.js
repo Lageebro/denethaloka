@@ -1,4 +1,4 @@
-// Setup Three.js Scene for Mathematic Background
+// Setup Three.js Scene for Fitness Background
 const container = document.getElementById('canvas-container');
 
 const scene = new THREE.Scene();
@@ -13,22 +13,22 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(window.devicePixelRatio);
 container.appendChild(renderer.domElement);
 
-// Mathematical symbols to float
-const mathSymbols = ['π', '∑', '∫', '√x', '∞', 'μ', 'θ', 'Δ', '≈', 'e'];
+// Fitness related text to float
+const fitnessWords = ['IRON', 'SWEAT', 'POWER', 'FOCUS', 'GRIT', 'LIFT', 'GYM', 'CORE'];
 const particles = [];
 
 // Create a texture for text using 2D canvas
 function createTextTexture(text) {
     const canvas = document.createElement('canvas');
-    canvas.width = 128;
+    canvas.width = 256;
     canvas.height = 128;
     const context = canvas.getContext('2d');
-    context.font = 'bold 80px "Times New Roman"';
-    context.fillStyle = 'rgba(0, 229, 255, 0.4)'; // Electric blue, semi transparent
+    context.font = 'bold 50px "Outfit", sans-serif';
+    context.fillStyle = 'rgba(0, 229, 255, 0.3)'; // Electric blue, semi transparent
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    context.clearRect(0, 0, 128, 128); // Ensure background is transparent
-    context.fillText(text, 64, 64);
+    context.clearRect(0, 0, 256, 128); // Ensure background is transparent
+    context.fillText(text, 128, 64);
 
     const texture = new THREE.Texture(canvas);
     texture.needsUpdate = true;
@@ -36,11 +36,11 @@ function createTextTexture(text) {
 }
 
 // Create particles
-const particleCount = 60;
+const particleCount = 45;
 for (let i = 0; i < particleCount; i++) {
-    // Pick a random symbol
-    const symbol = mathSymbols[Math.floor(Math.random() * mathSymbols.length)];
-    const texture = createTextTexture(symbol);
+    // Pick a random word
+    const word = fitnessWords[Math.floor(Math.random() * fitnessWords.length)];
+    const texture = createTextTexture(word);
 
     const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
     const sprite = new THREE.Sprite(material);
@@ -52,7 +52,7 @@ for (let i = 0; i < particleCount; i++) {
 
     // Scale slightly
     const scale = Math.random() * 2 + 1;
-    sprite.scale.set(scale, scale, scale);
+    sprite.scale.set(scale * 1.5, scale * 1.5, scale * 1.5);
 
     // Add custom properties for animation
     sprite.userData = {
@@ -116,8 +116,6 @@ function animate() {
         // Subtle floating / wobble
         p.position.x = p.userData.baseX + Math.sin(time * p.userData.wobbleSpeed + p.userData.wobbleOffset) * 2;
         p.position.y = p.userData.baseY + Math.cos(time * p.userData.wobbleSpeed + p.userData.wobbleOffset) * 2;
-
-        // Endless loop handling for wrap-around (if desired, currently just wobbling)
     });
 
     renderer.render(scene, camera);
